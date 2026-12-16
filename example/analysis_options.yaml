@@ -1,0 +1,22 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+formatter:
+  page_width: 100
+  trailing_commas: preserve
+
+linter:
+  rules:
+    prefer_relative_imports: true
+    prefer_const_declarations: true
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
