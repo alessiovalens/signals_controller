@@ -17,6 +17,10 @@ class DemoController(DemoRepository repository) extends SignalController {
     await _update(value);
   }
 
+  Future<void> refresh() async {
+    await _data.refresh();
+  }
+
   @override
   void dispose() {
     _data.dispose();

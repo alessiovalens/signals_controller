@@ -35,11 +35,9 @@ class UpdateButton extends StatelessWidget {
           height: 48,
           child: Center(child: CircularProgressIndicator.adaptive()),
         ),
-        _ => Center(
-          child: ElevatedButton(
-            onPressed: () => controller.performUpdate('New Value'),
-            child: const Text('Update'),
-          ),
+        _ => ElevatedButton(
+          onPressed: () => controller.performUpdate('New Value'),
+          child: const Text('Update'),
         ),
       },
     );

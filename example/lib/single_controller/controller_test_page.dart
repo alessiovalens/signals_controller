@@ -16,25 +16,45 @@ class ControllerTestPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return ControllerProvider<DemoController>(
       create: (context) => DemoController(DemoRepository()),
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Demo page')),
-        body: const Column(
-          children: [
-            FutureExample(),
-            SizedBox(height: 48),
-            StreamExample(),
-            SafeArea(
-              child: Row(
-                spacing: 16,
-                mainAxisAlignment: .center,
-                children: [
-                  TotalCount(),
-                  UpdateButton(),
-                  DetailButton(),
-                ],
-              ),
+      child: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Single controller demo page'),
+            bottom: const TabBar(
+              tabs: [
+                Tab(text: 'Data from future'),
+                Tab(text: 'Data from stream'),
+              ],
             ),
-          ],
+          ),
+          body: const Column(
+            children: [
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    FutureExample(),
+                    StreamExample(),
+                  ],
+                ),
+              ),
+              Divider(height: 1),
+              SafeArea(
+                child: Padding(
+                  padding: .all(8.0),
+                  child: Row(
+                    spacing: 16,
+                    mainAxisAlignment: .center,
+                    children: [
+                      TotalCount(),
+                      UpdateButton(),
+                      DetailButton(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

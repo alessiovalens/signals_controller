@@ -8,33 +8,21 @@ class FutureExample extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: SignalBuilder(
-        builder: (context) {
-          final data = context.read<DemoController>().data.value;
-          return switch (data) {
-            AsyncLoading() => const Center(child: CircularProgressIndicator()),
-            AsyncError() => Text('An error has occurred: ${data.error}'),
-            AsyncData() => Column(
-              crossAxisAlignment: .start,
-              children: [
-                const Padding(
-                  padding: .only(left: 16),
-                  child: Text('Data from future'),
-                ),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: data.value.length,
-                    itemBuilder: (context, index) => ListTile(
-                      title: Text(data.value[index]),
-                    ),
-                  ),
-                ),
-              ],
+    return SignalBuilder(
+      builder: (context) {
+        final data = context.read<DemoController>().data.value;
+        return switch (data) {
+          AsyncLoading() => const Center(child: CircularProgressIndicator.adaptive()),
+          AsyncError() => Text('An error has occurred: ${data.error}'),
+          AsyncData() => RefreshIndicator.adaptive(
+            onRefresh: context.read<DemoController>().refresh,
+            child: ListView.builder(
+              itemCount: data.value.length,
+              itemBuilder: (context, index) => ListTile(title: Text(data.value[index])),
             ),
-          };
-        },
-      ),
+          ),
+        };
+      },
     );
   }
 }
