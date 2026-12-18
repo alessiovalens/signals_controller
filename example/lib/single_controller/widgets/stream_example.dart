@@ -10,7 +10,7 @@ class StreamExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
-        final data = context.read<DemoController>().dataStream.value;
+        final data = context.read<DemoController>().streamData.value;
         return switch (data) {
           AsyncLoading() => const Center(child: CircularProgressIndicator.adaptive()),
           AsyncError() => Text('An error has occurred: ${data.error}'),

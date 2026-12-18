@@ -3,28 +3,26 @@ import 'package:signals_controller/signals_controller.dart';
 import 'demo_repository.dart';
 
 class DemoController(DemoRepository repository) extends SignalController {
-  final _data = futureSignal(repository.getData);
-  final _dataStream = streamSignal(repository.getDataAsStream);
   final _update = asyncAction(repository.updateData);
+  final _futureData = futureSignal(repository.getData);
+  final _streamData = streamSignal(repository.getDataAsStream);
 
-  ReadonlySignal<AsyncState<List<String>>> get data => _data;
-
-  ReadonlySignal<AsyncState<List<String>>> get dataStream => _dataStream;
-
-  ReadonlySignal<AsyncState<void>?> get update => _update.state;
+  late final update = _update.state;
+  late final futureData = _futureData.readonly();
+  late final streamData = _streamData.readonly();
 
   Future<void> performUpdate(String value) async {
     await _update(value);
   }
 
   Future<void> refresh() async {
-    await _data.refresh();
+    await _futureData.refresh();
   }
 
   @override
   void dispose() {
-    _data.dispose();
-    _dataStream.dispose();
+    _futureData.dispose();
+    _streamData.dispose();
     _update.dispose();
     super.dispose();
   }

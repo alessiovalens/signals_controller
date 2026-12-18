@@ -10,7 +10,7 @@ class TotalCount extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalConsumer<DemoController>(
       listener: (context, controller) {
-        final streamValue = controller.dataStream.value;
+        final streamValue = controller.streamData.value;
         if (streamValue is AsyncData && streamValue.value?.length == 10) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -21,8 +21,8 @@ class TotalCount extends StatelessWidget {
         }
       },
       builder: (context, controller) {
-        final futureValue = controller.data.value.value?.length ?? 0;
-        final streamValue = controller.dataStream.value.value?.length ?? 0;
+        final futureValue = controller.futureData.value.value?.length ?? 0;
+        final streamValue = controller.streamData.value.value?.length ?? 0;
         return Text('Total items: ${futureValue + streamValue}');
       },
     );

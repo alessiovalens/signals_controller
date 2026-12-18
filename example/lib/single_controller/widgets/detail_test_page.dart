@@ -20,8 +20,8 @@ class DetailTestPage extends StatelessWidget {
         body: Center(
           child: SignalBuilder(
             builder: (context) {
-              final futureValue = context.read<DemoController>().data.value.value?.length ?? 0;
-              final streamValue = context.read<DemoController>().dataStream.value.value?.length ?? 0;
+              final futureValue = context.read<DemoController>().futureData.value.value?.length ?? 0;
+              final streamValue = context.read<DemoController>().streamData.value.value?.length ?? 0;
               return Text('Total items: ${futureValue + streamValue}');
             },
           ),

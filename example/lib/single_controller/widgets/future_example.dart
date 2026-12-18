@@ -10,7 +10,7 @@ class FutureExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return SignalBuilder(
       builder: (context) {
-        final data = context.read<DemoController>().data.value;
+        final data = context.read<DemoController>().futureData.value;
         return switch (data) {
           AsyncLoading() => const Center(child: CircularProgressIndicator.adaptive()),
           AsyncError() => Text('An error has occurred: ${data.error}'),

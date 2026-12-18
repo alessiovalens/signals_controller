@@ -26,7 +26,7 @@ class MultiControllerTestPage extends StatelessWidget {
             Expanded(
               child: SignalBuilder(
                 builder: (context) {
-                  final data = context.read<DemoController>().data.value;
+                  final data = context.read<DemoController>().futureData.value;
                   return switch (data) {
                     AsyncLoading() => const Center(
                       child: CircularProgressIndicator(),
