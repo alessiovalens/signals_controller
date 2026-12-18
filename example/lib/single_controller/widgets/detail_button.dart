@@ -11,7 +11,7 @@ class DetailButton extends StatelessWidget {
     return OutlinedButton(
       onPressed: () {
         final controller = context.read<DemoController>();
-        Navigator.of(context).pushReplacementNamed('/detail', arguments: controller);
+        Navigator.of(context).pushNamed('/detail', arguments: controller);
       },
       child: const Text('To detail'),
     );
