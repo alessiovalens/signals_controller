@@ -1,7 +1,7 @@
 library;
 
 export 'package:signals/signals.dart';
-export 'package:signals/signals_flutter.dart' show SignalBuilder;
+export 'package:signals/signals_flutter.dart' show SignalBuilder, SignalEffect;
 
 export 'src/controller/async_action.dart';
 export 'src/controller/signal_controller.dart';
